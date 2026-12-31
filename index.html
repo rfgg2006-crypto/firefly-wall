@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firefly Wall: an interactive queue wall</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Firefly Wall</h1>
+    <p>Wave, walk or roll past the wall and a swarm of fireflies gathers wherever you move. Made for a queue: no buttons, no phone, nothing to learn.</p>
+  </header>
+  <main>
+    <section class="card wall" aria-labelledby="wall-title">
+      <h2 id="wall-title">The wall</h2>
+      <canvas id="sky" width="960" height="540" role="img" aria-label="Fireflies that follow movement"></canvas>
+      <canvas id="mask" width="80" height="60" hidden aria-hidden="true"></canvas>
+      <p id="status" class="status" role="status" aria-live="polite">Move your pointer or finger over the wall, or turn on the camera.</p>
+    </section>
+    <section class="card" aria-labelledby="controls-title">
+      <h2 id="controls-title">Controls</h2>
+      <div class="row">
+        <button id="camera" type="button">Use the camera</button>
+        <button id="stopCamera" type="button" class="ghost" disabled>Stop the camera</button>
+        <label><input id="showMask" type="checkbox"> Show what the wall detects</label>
+      </div>
+      <div class="row">
+        <label>Sensitivity <input id="sensitivity" type="range" min="8" max="60" value="40"></label>
+        <label>Fireflies <input id="count" type="number" min="10" max="600" value="160"></label>
+        <label><input id="reduced" type="checkbox"> Calm mode (slower, no flicker)</label>
+      </div>
+      <p class="muted">Privacy: the camera picture never leaves this page and is never stored or shown. The wall only works out where something moved.</p>
+    </section>
+  </main>
+  <footer class="note">Original concept and art. Works with a webcam, a touch screen or a mouse.</footer>
+  <script src="vision.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

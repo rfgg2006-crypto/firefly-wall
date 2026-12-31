@@ -1,0 +1,54 @@
+/* Shared look for the lab projects: the night-sky palette from Rocío's portfolio design. */
+:root {
+  --night: #0b1026;
+  --night-2: #141a3a;
+  --night-3: #1e2650;
+  --moonlight: #f4efe6;
+  --moon-gold: #ffd27a;
+  --dream-coral: #ff8a97;
+  --holo-mint: #7ff0cf;
+  --muted: #b7b3c9;
+  --danger: #ff5d6c;
+  --radius: 18px;
+  --font-head: "Fraunces", Georgia, serif;
+  --font-body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 70% -10%, #26306a 0%, var(--night) 60%) fixed, var(--night);
+  color: var(--moonlight);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+header.top { padding: 28px 24px 8px; max-width: 1100px; margin: 0 auto; }
+header.top h1 { font-family: var(--font-head); font-weight: 600; margin: 0 0 4px; font-size: clamp(28px, 4vw, 42px); }
+header.top p { margin: 0; color: var(--muted); max-width: 70ch; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px 24px 48px; display: grid; gap: 18px; }
+.card { background: color-mix(in srgb, var(--night-2) 88%, transparent); border: 1px solid #2c3568; border-radius: var(--radius); padding: 18px; }
+.card h2 { font-family: var(--font-head); font-weight: 600; font-size: 20px; margin: 0 0 12px; }
+button, .button {
+  font: inherit; color: var(--night); background: var(--moon-gold); border: 0; border-radius: 999px;
+  padding: 8px 16px; cursor: pointer; font-weight: 700;
+}
+button.ghost { background: transparent; color: var(--moonlight); border: 1px solid #47508a; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--holo-mint); outline-offset: 2px; }
+button[disabled] { opacity: .5; cursor: not-allowed; }
+label { display: inline-flex; gap: 8px; align-items: center; }
+input, select { font: inherit; background: var(--night-3); color: var(--moonlight); border: 1px solid #47508a; border-radius: 10px; padding: 6px 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #2c3568; }
+th { color: var(--muted); font-weight: 600; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.muted { color: var(--muted); }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.problems { color: var(--dream-coral); margin: 0; padding-left: 18px; }
+.ok { color: var(--holo-mint); }
+footer.note { max-width: 1100px; margin: 0 auto; padding: 0 24px 32px; color: var(--muted); font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Firefly Wall */
+.wall { position: relative; }
+.wall canvas#sky { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 14px; background: #050817; touch-action: none; }
+.wall canvas#mask { position: absolute; right: 26px; bottom: 26px; width: 160px; border: 1px solid #47508a; border-radius: 8px; image-rendering: pixelated; }
+.status { min-height: 1.5em; }
